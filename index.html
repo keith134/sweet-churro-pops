@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chocolate Cake Pops & Churros ·</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/docx@7.8.0/build/index.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fef8f0;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #922B21, #63312b);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            color: #F7DC6F;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-title {
+            color: #922B21;
+            border-bottom: 2px solid #fadbd8;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title i {
+            color: #b96f4b;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #b47b56;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(180, 123, 86, 0.2);
+        }
+
+        .product-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+            align-items: end;
+        }
+
+        .results-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .result-card {
+            background-color: #fdf3ef;
+            border-left: 4px solid #b47b56;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .result-row.total {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #63312b;
+            border-bottom: 2px solid #63312b;
+        }
+
+        .profit-positive {
+            color: #2e7d32;
+            font-weight: 700;
+        }
+
+        .projection-comparison {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .comparison-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #fef5e7;
+            padding: 12px 15px;
+            border-radius: 8px;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: #b47b56;
+            border-radius: 5px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #b47b56;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #8b5f3c;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #2e7d32;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: #757575;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #424242;
+            transform: translateY(-2px);
+        }
+
+        .observations-section textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .report-preview {
+            margin-top: 30px;
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .preview-header {
+            background-color: #63312b;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #4caf50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: none;
+            z-index: 1000;
+        }
+
+        /* Receipt styles */
+        .receipt-container {
+            display: none;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .receipt {
+            width: 220px;
+            background: white;
+            padding: 10px 12px;
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            font-size: 12px;
+            color: #111;
+            border: 1px solid #ddd;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            line-height: 1.2;
+        }
+
+        .receipt-58 { width: 220px; }
+        .receipt-80 { width: 300px; }
+
+        .receipt .center { text-align: center; }
+        .receipt .right { text-align: right; }
+        .receipt .sep { border-top: 1px dashed #999; margin: 8px 0; }
+        .receipt .bold { font-weight: 700; }
+        .receipt small { display:block; opacity:0.8; }
+        @media print {
+            body * { visibility: hidden; }
+            .receipt-printable, .receipt-printable * { visibility: visible; }
+            .receipt-printable { position: absolute; left: 0; top: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-section">
+                <i class="fas fa-cake-candles logo"></i>
+                <div>
+                    <h1>sweet churro pops</h1>
+                    <p class="subtitle"> · ₱10 / ₱15</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-calendar-day"></i> Daily Sales Input</h2>
+                
+                <div class="input-group">
+                    <label for="report-date"><i class="far fa-calendar"></i> Report Date</label>
+                    <input type="date" id="report-date" value="2026-02-15">
+                </div>
+                
+                <div class="input-group">
+                    <label for="prepared-by"><i class="fas fa-user"></i> Prepared By</label>
+                    <input type="text" id="prepared-by" value="FARAH MAE AMPER" readonly style="background:#f0f0f0; font-weight:600;">
+                </div>
+                
+                <h3 class="card-title" style="font-size: 1.2rem; margin-top: 25px;"><i class="fas fa-cake"></i> Product Sales</h3>
+                
+                <div class="product-row">
+                    <div>
+                        <label for="cake-pops-qty">Chocolate Cake Pops (₱10) Quantity</label>
+                        <input type="number" id="cake-pops-qty" value="0" min="0">
+                    </div>
+                    <div>
+                        <label for="cake-pops-price">Price per Unit (₱)</label>
+                        <input type="number" id="cake-pops-price" value="10.00" min="0" step="0.01" readonly style="background:#f0f0f0;">
+                    </div>
+                </div>
+                
+                <div class="product-row">
+                    <div>
+                        <label for="churros-qty">Churros (₱15) Quantity</label>
+                        <input type="number" id="churros-qty" value="0" min="0">
+                    </div>
+                    <div>
+                        <label for="churros-price">Price per Unit (₱)</label>
+                        <input type="number" id="churros-price" value="15.00" min="0" step="0.01" readonly style="background:#f0f0f0;">
+                    </div>
+                </div>
+                
+                <div class="observations-section">
+                    <h3 class="card-title" style="font-size: 1.2rem;"><i class="fas fa-clipboard-list"></i> Observations & Recommendations</h3>
+                    <textarea id="observations" placeholder="Enter observations here..."></textarea>
+                    <textarea id="recommendations" placeholder="Enter recommendations here..." style="margin-top: 15px;"></textarea>
+                </div>
+                
+                <div class="actions">
+                    <button class="btn-primary" id="calculate-btn">
+                        <i class="fas fa-calculator"></i> Calculate Report
+                    </button>
+                    <button class="btn-secondary" id="reset-btn">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+                
+                <div class="actions" style="margin-top:20px;">
+                    <button class="btn-success" id="export-btn">
+                        <i class="fas fa-file-export"></i> Export to DOCX
+                    </button>
+                    <button class="btn-success" id="export-pdf-report-btn">
+                        <i class="fas fa-file-pdf"></i> Export to PDF
+                    </button>
+                    <button class="btn-primary" id="print-btn">
+                        <i class="fas fa-print"></i> Print Report
+                    </button>
+                </div>
+                
+                <div class="actions" style="margin-top:8px;">
+                    <button class="btn-secondary" id="print-receipt-btn">
+                        <i class="fas fa-receipt"></i> Print Receipt
+                    </button>
+                    <button class="btn-secondary" id="export-pdf-btn">
+                        <i class="fas fa-file-pdf"></i> Export Receipt PDF
+                    </button>
+                </div>
+            </div>
+            
+            <div class="results-section">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-chart-line"></i> Sales Summary</h2>
+                    
+                    <div class="result-card">
+                        <div class="result-row">
+                            <span>Cake Pops Revenue:</span>
+                            <span id="cake-pops-revenue">₱0.00</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Churros Revenue:</span>
+                            <span id="churros-revenue">₱0.00</span>
+                        </div>
+                        <div class="result-row total">
+                            <span>Total Revenue:</span>
+                            <span id="total-revenue">₱0.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-row">
+                            <span>Cake Pops Cost (₱2.90/unit):</span>
+                            <span id="cake-pops-cost">₱0.00</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Churros Cost (₱5.50/unit):</span>
+                            <span id="churros-cost">₱0.00</span>
+                        </div>
+                        <div class="result-row total">
+                            <span>Total Cost:</span>
+                            <span id="total-cost">₱0.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-row total">
+                            <span>Gross Profit:</span>
+                            <span id="gross-profit" class="profit-positive">₱0.00</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Profit Margin:</span>
+                            <span id="profit-margin">0.0%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-bullseye"></i> Projection Comparison</h2>
+                    
+                    <div class="projection-comparison">
+                        <div class="comparison-item">
+                            <div>
+                                <strong>Cake Pops Sold:</strong>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="cake-pops-progress" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <span id="cake-pops-comparison">0% of projection</span>
+                        </div>
+                        
+                        <div class="comparison-item">
+                            <div>
+                                <strong>Churros Sold:</strong>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="churros-progress" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <span id="churros-comparison">0% of projection</span>
+                        </div>
+                        
+                        <div class="comparison-item">
+                            <div>
+                                <strong>Revenue:</strong>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="revenue-progress" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <span id="revenue-comparison">0% of projection</span>
+                        </div>
+                    </div>
+                </div>
+                
+
+            </div>
+        </div>
+        
+        <div class="report-preview">
+            <h2 class="card-title"><i class="fas fa-eye"></i> Report Preview</h2>
+            
+            <div class="preview-header">
+                <h3>Daily Sales Report</h3>
+                <p id="preview-date">Date: February 15, 2026</p>
+                <p id="preview-prepared">Prepared by: FARAH MAE AMPER</p>
+            </div>
+            
+            <div style="display:flex; gap:10px; justify-content:flex-end; margin-bottom:10px; align-items:center;">
+                <label style="font-weight:600; font-size:0.95rem;">Receipt Width:</label>
+                <select id="receipt-width-select" style="padding:6px; border-radius:6px; border:1px solid #ccc;">
+                    <option value="58">58mm</option>
+                    <option value="80">80mm</option>
+                </select>
+                <button class="btn-secondary" id="print-receipt-btn-preview"><i class="fas fa-receipt"></i> Print Receipt</button>
+                <button class="btn-secondary" id="export-pdf-btn-preview"><i class="fas fa-file-pdf"></i> Export Receipt PDF</button>
+            </div>
+
+            <div id="preview-content">
+                <!-- Preview content will be generated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Hidden receipt container for printing/exporting -->
+        <div class="receipt-container" id="receipt-container">
+            <div class="receipt receipt-printable" id="receipt">
+                <div class="center bold">sweet churro pops</div>
+                <div class="center small">Daily Sales Receipt</div>
+                <div class="sep"></div>
+                <div id="rcpt-date"></div>
+                <div id="rcpt-prepared"></div>
+                <div id="rcpt-transaction" style="margin-top:6px; font-size:11px;"></div>
+                <div class="sep"></div>
+                <div style="display:flex; justify-content:space-between;"><span>Item</span><span class="right">Total</span></div>
+                <div id="rcpt-items"></div>
+                <div class="sep"></div>
+                <div style="display:flex; justify-content:space-between;"><span class="bold">TOTAL</span><span class="right bold" id="rcpt-total"></span></div>
+                <div class="sep"></div>
+                <div id="rcpt-qr" style="display:flex; justify-content:center; margin-top:8px;"></div>
+                <div style="display:flex; justify-content:center; margin-top:6px;"><svg id="rcpt-barcode"></svg></div>
+                <div class="center">Thank you! ❤️</div>
+                <div class="center small">Prepared by: FARAH MAE AMPER</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Chocolate Cake Pops (₱10) & Churros (₱15) ·</p>
+            <p><i class="fas fa-info-circle"></i>sweet churro pops</p>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i> <span id="notification-text">Report exported successfully!</span>
+    </div>
+
+    <script>
+        // Cost constants (PHP)
+        const CAKE_POPS_UNIT_COST = 2.90;   
+        const CHURROS_UNIT_COST = 5.50;   
+
+        // Projection constants (daily target)
+        const CAKE_POPS_PROJECTION = 140;
+        const CHURROS_PROJECTION = 80;
+        const REVENUE_PROJECTION = 2000; // target
+        
+        // DOM Elements
+        const dateInput = document.getElementById('report-date');
+        const preparedByInput = document.getElementById('prepared-by');
+        const cakePopsQtyInput = document.getElementById('cake-pops-qty');
+        const cakePopsPriceInput = document.getElementById('cake-pops-price');
+        const churrosQtyInput = document.getElementById('churros-qty');
+        const churrosPriceInput = document.getElementById('churros-price');
+        const observationsInput = document.getElementById('observations');
+        const recommendationsInput = document.getElementById('recommendations');
+        
+        const calculateBtn = document.getElementById('calculate-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const exportBtn = document.getElementById('export-btn');
+        const exportPdfReportBtn = document.getElementById('export-pdf-report-btn');
+        const printBtn = document.getElementById('print-btn');
+        
+        const cakePopsRevenueEl = document.getElementById('cake-pops-revenue');
+        const churrosRevenueEl = document.getElementById('churros-revenue');
+        const totalRevenueEl = document.getElementById('total-revenue');
+        const cakePopsCostEl = document.getElementById('cake-pops-cost');
+        const churrosCostEl = document.getElementById('churros-cost');
+        const totalCostEl = document.getElementById('total-cost');
+        const grossProfitEl = document.getElementById('gross-profit');
+        const profitMarginEl = document.getElementById('profit-margin');
+        
+        const cakePopsProgressEl = document.getElementById('cake-pops-progress');
+        const churrosProgressEl = document.getElementById('churros-progress');
+        const revenueProgressEl = document.getElementById('revenue-progress');
+        const cakePopsComparisonEl = document.getElementById('cake-pops-comparison');
+        const churrosComparisonEl = document.getElementById('churros-comparison');
+        const revenueComparisonEl = document.getElementById('revenue-comparison');
+        
+        const previewDateEl = document.getElementById('preview-date');
+        const previewPreparedEl = document.getElementById('preview-prepared');
+        const previewContentEl = document.getElementById('preview-content');
+        
+        const notificationEl = document.getElementById('notification');
+        const notificationTextEl = document.getElementById('notification-text');
+        
+        // Format currency (Philippine Peso)
+        function formatCurrency(amount) {
+            return '₱' + amount.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+        }
+        
+        // Format percentage
+        function formatPercentage(value) {
+            return value.toFixed(1) + '%';
+        }
+        
+        // Calculate and update report
+        function calculateReport() {
+            // Get input values
+            const cakePopsQty = parseInt(cakePopsQtyInput.value) || 0;
+            const cakePopsPrice = 10.00; // fixed
+            const churrosQty = parseInt(churrosQtyInput.value) || 0;
+            const churrosPrice = 15.00; // fixed
+            
+            // Calculate revenues
+            const cakePopsRevenue = cakePopsQty * cakePopsPrice;
+            const churrosRevenue = churrosQty * churrosPrice;
+            const totalRevenue = cakePopsRevenue + churrosRevenue;
+            
+            // Calculate costs
+            const cakePopsCost = cakePopsQty * CAKE_POPS_UNIT_COST;
+            const churrosCost = churrosQty * CHURROS_UNIT_COST;
+            const totalCost = cakePopsCost + churrosCost;
+            
+            // Calculate profit
+            const grossProfit = totalRevenue - totalCost;
+            const profitMargin = totalRevenue > 0 ? (grossProfit / totalRevenue) * 100 : 0;
+            
+            // Calculate comparison to projections
+            const cakePopsPercentage = CAKE_POPS_PROJECTION > 0 ? (cakePopsQty / CAKE_POPS_PROJECTION) * 100 : 0;
+            const churrosPercentage = CHURROS_PROJECTION > 0 ? (churrosQty / CHURROS_PROJECTION) * 100 : 0;
+            const revenuePercentage = REVENUE_PROJECTION > 0 ? (totalRevenue / REVENUE_PROJECTION) * 100 : 0;
+            
+            // Update UI with calculated values
+            cakePopsRevenueEl.textContent = formatCurrency(cakePopsRevenue);
+            churrosRevenueEl.textContent = formatCurrency(churrosRevenue);
+            totalRevenueEl.textContent = formatCurrency(totalRevenue);
+            
+            cakePopsCostEl.textContent = formatCurrency(cakePopsCost);
+            churrosCostEl.textContent = formatCurrency(churrosCost);
+            totalCostEl.textContent = formatCurrency(totalCost);
+            
+            grossProfitEl.textContent = formatCurrency(grossProfit);
+            grossProfitEl.className = grossProfit >= 0 ? 'profit-positive' : '';
+            profitMarginEl.textContent = formatPercentage(profitMargin);
+            
+            // Update comparison bars and text
+            cakePopsProgressEl.style.width = Math.min(cakePopsPercentage, 100) + '%';
+            churrosProgressEl.style.width = Math.min(churrosPercentage, 100) + '%';
+            revenueProgressEl.style.width = Math.min(revenuePercentage, 100) + '%';
+            
+            cakePopsComparisonEl.textContent = formatPercentage(cakePopsPercentage) + ' of projection';
+            churrosComparisonEl.textContent = formatPercentage(churrosPercentage) + ' of projection';
+            revenueComparisonEl.textContent = formatPercentage(revenuePercentage) + ' of projection';
+            
+            // Update preview
+            updatePreview(cakePopsQty, cakePopsPrice, cakePopsRevenue, churrosQty, churrosPrice, churrosRevenue,
+                         totalRevenue, cakePopsCost, churrosCost, totalCost, grossProfit, profitMargin,
+                         cakePopsPercentage, churrosPercentage, revenuePercentage);
+
+            // Generate receipt
+            generateReceipt();
+        }
+        
+        // Update the report preview
+        function updatePreview(cakePopsQty, cakePopsPrice, cakePopsRevenue, churrosQty, churrosPrice, churrosRevenue,
+                              totalRevenue, cakePopsCost, churrosCost, totalCost, grossProfit, profitMargin,
+                              cakePopsPercentage, churrosPercentage, revenuePercentage) {
+            // Format date
+            const reportDate = new Date(dateInput.value);
+            const formattedDate = reportDate.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            
+            // Update preview header
+            previewDateEl.textContent = `Date: ${formattedDate}`;
+            previewPreparedEl.textContent = `Prepared by: ${preparedByInput.value}`;
+            
+            // Generate preview content
+            previewContentEl.innerHTML = `
+                <div style="margin-bottom: 20px;">
+                    <h4>Summary</h4>
+                    <p>This daily report details sales performance for one session, with ${cakePopsQty} Chocolate Cake Pops and ${churrosQty} Churros sold, generating ${formatCurrency(totalRevenue)} in revenue. Estimated costs give a gross profit of ${formatCurrency(grossProfit)}.</p>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <h4>Sales Breakdown</h4>
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                        <thead>
+                            <tr style="background-color: #f0f7ff;">
+                                <th style="padding: 10px; text-align: left; border-bottom: 1px solid #ddd;">Product</th>
+                                <th style="padding: 10px; text-align: left; border-bottom: 1px solid #ddd;">Quantity Sold</th>
+                                <th style="padding: 10px; text-align: left; border-bottom: 1px solid #ddd;">Price per Unit (₱)</th>
+                                <th style="padding: 10px; text-align: left; border-bottom: 1px solid #ddd;">Total Revenue (₱)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 10px; border-bottom: 1px solid #ddd;">Chocolate Cake Pops</td>
+                                <td style="padding: 10px; border-bottom: 1px solid #ddd;">${cakePopsQty}</td>
+                                <td style="padding: 10px; border-bottom: 1px solid #ddd;">₱${cakePopsPrice.toFixed(2)}</td>
+                                <td style="padding: 10px; border-bottom: 1px solid #ddd;">${formatCurrency(cakePopsRevenue)}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px; border-bottom: 1px solid #ddd;">Churros</td>
+                                <td style="padding: 10px; border-bottom: 1px solid #ddd;">${churrosQty}</td>
+                                <td style="padding: 10px; border-bottom: 1px solid #ddd;">₱${churrosPrice.toFixed(2)}</td>
+                                <td style="padding: 10px; border-bottom: 1px solid #ddd;">${formatCurrency(churrosRevenue)}</td>
+                            </tr>
+                            <tr style="font-weight: bold;">
+                                <td style="padding: 10px;">Total</td>
+                                <td style="padding: 10px;">${cakePopsQty + churrosQty}</td>
+                                <td style="padding: 10px;">-</td>
+                                <td style="padding: 10px;">${formatCurrency(totalRevenue)}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <h4>Cost Estimation</h4>
+                    <ul style="padding-left: 20px;">
+                        <li><strong>Cake Pops:</strong> ₱2.90/unit; Cost: ${formatCurrency(cakePopsCost)}</li>
+                        <li><strong>Churros:</strong> ₱5.50/unit; Cost: ${formatCurrency(churrosCost)}</li>
+                        <li><strong>Total Cost:</strong> ${formatCurrency(totalCost)}</li>
+                    </ul>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <h4>Profit Calculation</h4>
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                        <tr>
+                            <td style="padding: 8px; width: 70%;">Total Revenue</td>
+                            <td style="padding: 8px;">${formatCurrency(totalRevenue)}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px;">Total Cost</td>
+                            <td style="padding: 8px;">${formatCurrency(totalCost)}</td>
+                        </tr>
+                        <tr style="font-weight: bold; border-top: 2px solid #63312b;">
+                            <td style="padding: 8px;">Gross Profit</td>
+                            <td style="padding: 8px;">${formatCurrency(grossProfit)}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px;">Profit Margin</td>
+                            <td style="padding: 8px;">${formatPercentage(profitMargin)}</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <h4>Observations</h4>
+                    <p>${observationsInput.value || '(No observations entered)'}</p>
+                </div>
+                
+                <div>
+                    <h4>Recommendations</h4>
+                    <p>${recommendationsInput.value || '(No recommendations entered)'}</p>
+                </div>
+            `;
+        }
+        
+        // Show notification
+        function showNotification(message, type = 'success') {
+            notificationTextEl.textContent = message;
+            notificationEl.style.display = 'block';
+            notificationEl.style.backgroundColor = type === 'success' ? '#4caf50' : '#f44336';
+            
+            setTimeout(() => {
+                notificationEl.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Export to DOCX
+        async function exportToDocx() {
+            // Get current values
+            const reportDate = new Date(dateInput.value);
+            const formattedDate = reportDate.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            
+            const cakePopsQty = parseInt(cakePopsQtyInput.value) || 0;
+            const cakePopsPrice = 10.00;
+            const churrosQty = parseInt(churrosQtyInput.value) || 0;
+            const churrosPrice = 15.00;
+            
+            // Calculate values
+            const cakePopsRevenue = cakePopsQty * cakePopsPrice;
+            const churrosRevenue = churrosQty * churrosPrice;
+            const totalRevenue = cakePopsRevenue + churrosRevenue;
+            const cakePopsCost = cakePopsQty * CAKE_POPS_UNIT_COST;
+            const churrosCost = churrosQty * CHURROS_UNIT_COST;
+            const totalCost = cakePopsCost + churrosCost;
+            const grossProfit = totalRevenue - totalCost;
+            
+            // Create a new Document
+            const doc = new docx.Document({
+                sections: [{
+                    properties: {},
+                    children: [
+                        new docx.Paragraph({
+                            text: "Daily Sales Report",
+                            heading: docx.HeadingLevel.HEADING_1,
+                            alignment: docx.AlignmentType.CENTER,
+                            spacing: { after: 200 }
+                        }),
+                        
+                        new docx.Paragraph({
+                            children: [
+                                new docx.TextRun({ text: "Date: ", bold: true }),
+                                new docx.TextRun({ text: formattedDate }),
+                                new docx.TextRun({ text: "    Prepared by: ", bold: true }),
+                                new docx.TextRun({ text: preparedByInput.value })
+                            ],
+                            spacing: { after: 200 }
+                        }),
+                        
+                        new docx.Paragraph({
+                            text: "Summary",
+                            heading: docx.HeadingLevel.HEADING_2,
+                            spacing: { before: 200, after: 100 }
+                        }),
+                        
+                        new docx.Paragraph({
+                            text: `This daily report details sales performance for one session, with ${cakePopsQty} Chocolate Cake Pops and ${churrosQty} Churros sold, generating ${formatCurrency(totalRevenue)} in revenue. Estimated costs give a gross profit of ${formatCurrency(grossProfit)}.`,
+                            spacing: { after: 200 }
+                        }),
+                        
+                        new docx.Paragraph({
+                            text: "Sales Breakdown",
+                            heading: docx.HeadingLevel.HEADING_2,
+                            spacing: { before: 200, after: 100 }
+                        }),
+                        
+                        // Sales table
+                        new docx.Table({
+                            rows: [
+                                new docx.TableRow({
+                                    children: [
+                                        new docx.TableCell({ children: [new docx.Paragraph({ text: "Product", bold: true })] }),
+                                        new docx.TableCell({ children: [new docx.Paragraph({ text: "Quantity Sold", bold: true })] }),
+                                        new docx.TableCell({ children: [new docx.Paragraph({ text: "Price per Unit (₱)", bold: true })] }),
+                                        new docx.TableCell({ children: [new docx.Paragraph({ text: "Total Revenue (₱)", bold: true })] })
+                                    ]
+                                }),
+                                new docx.TableRow({
+                                    children: [
+                                        new docx.TableCell({ children: [new docx.Paragraph({ text: "Chocolate Cake Pops" })] }),
+                                        new docx.TableCell({ children: [new docx.Paragraph({ text: cakePopsQty.toString() })] }),
+                                        new docx.TableCell({ children: [new docx.Paragraph({ text: cakePopsPrice.toFixed(2) })] }),
+                                        new docx.TableCell({ children: [new docx.Paragraph({ text: formatCurrency(cakePopsRevenue) })] })
+                                    ]
+                                }),
+                                new docx.TableRow({
+                                    children: [
+                                        new docx.TableCell({ children: [new docx.Paragraph({ text: "Churros" })] }),
+                                        new docx.TableCell({ children: [new docx.Paragraph({ text: churrosQty.toString() })] }),
+                                        new docx.TableCell({ children: [new docx.Paragraph({ text: churrosPrice.toFixed(2) })] }),
+                                        new docx.TableCell({ children: [new docx.Paragraph({ text: formatCurrency(churrosRevenue) })] })
+                                    ]
+                                }),
+                                new docx.TableRow({
+                                    children: [
+                                        new docx.TableCell({ children: [new docx.Paragraph({ text: "Total", bold: true })] }),
+                                        new docx.TableCell({ children: [new docx.Paragraph({ text: (cakePopsQty + churrosQty).toString(), bold: true })] }),
+                                        new docx.TableCell({ children: [new docx.Paragraph({ text: "-", bold: true })] }),
+                                        new docx.TableCell({ children: [new docx.Paragraph({ text: formatCurrency(totalRevenue), bold: true })] })
+                                    ]
+                                })
+                            ],
+                            width: { size: 100, type: docx.WidthType.PERCENTAGE }
+                        }),
+                        
+                        new docx.Paragraph({
+                            text: "Cost Estimation",
+                            heading: docx.HeadingLevel.HEADING_2,
+                            spacing: { before: 200, after: 100 }
+                        }),
+                        
+                        new docx.Paragraph({
+                            text: `• Cake Pops: ₱2.90/unit; Cost for ${cakePopsQty}: ${formatCurrency(cakePopsCost)}`,
+                            bullet: { level: 0 }
+                        }),
+                        
+                        new docx.Paragraph({
+                            text: `• Churros: ₱5.50/unit; Cost for ${churrosQty}: ${formatCurrency(churrosCost)}`,
+                            bullet: { level: 0 }
+                        }),
+                        
+                        new docx.Paragraph({
+                            text: `• Total Cost: ${formatCurrency(totalCost)}`,
+                            bullet: { level: 0 },
+                            spacing: { after: 200 }
+                        }),
+                        
+                        new docx.Paragraph({
+                            text: "Profit Calculation",
+                            heading: docx.HeadingLevel.HEADING_2,
+                            spacing: { before: 200, after: 100 }
+                        }),
+                        
+                        new docx.Table({
+                            rows: [
+                                new docx.TableRow({
+                                    children: [
+                                        new docx.TableCell({ children: [new docx.Paragraph({ text: "Description", bold: true })] }),
+                                        new docx.TableCell({ children: [new docx.Paragraph({ text: "Amount (₱)", bold: true })] })
+                                    ]
+                                }),
+                                new docx.TableRow({
+                                    children: [
+                                        new docx.TableCell({ children: [new docx.Paragraph({ text: "Total Revenue" })] }),
+                                        new docx.TableCell({ children: [new docx.Paragraph({ text: formatCurrency(totalRevenue) })] })
+                                    ]
+                                }),
+                                new docx.TableRow({
+                                    children: [
+                                        new docx.TableCell({ children: [new docx.Paragraph({ text: "Total Cost" })] }),
+                                        new docx.TableCell({ children: [new docx.Paragraph({ text: formatCurrency(totalCost) })] })
+                                    ]
+                                }),
+                                new docx.TableRow({
+                                    children: [
+                                        new docx.TableCell({ children: [new docx.Paragraph({ text: "Gross Profit", bold: true })] }),
+                                        new docx.TableCell({ children: [new docx.Paragraph({ text: formatCurrency(grossProfit), bold: true })] })
+                                    ]
+                                })
+                            ],
+                            width: { size: 100, type: docx.WidthType.PERCENTAGE }
+                        }),
+                        
+                        new docx.Paragraph({
+                            text: "Observations",
+                            heading: docx.HeadingLevel.HEADING_2,
+                            spacing: { before: 200, after: 100 }
+                        }),
+                        
+                        new docx.Paragraph({
+                            text: observationsInput.value || "(No observations entered)",
+                            spacing: { after: 200 }
+                        }),
+                        
+                        new docx.Paragraph({
+                            text: "Recommendations",
+                            heading: docx.HeadingLevel.HEADING_2,
+                            spacing: { before: 200, after: 100 }
+                        }),
+                        
+                        new docx.Paragraph({
+                            text: recommendationsInput.value || "(No recommendations entered)",
+                            spacing: { after: 200 }
+                        }),
+                        
+                        new docx.Paragraph({
+                            text: "sweet churro pops - Daily Sales Report",
+                            alignment: docx.AlignmentType.CENTER,
+                            spacing: { before: 400 }
+                        })
+                    ]
+                }]
+            });
+            
+            const blob = await docx.Packer.toBlob(doc);
+            const fileName = `CakePops_Churros_Report_${formattedDate.replace(/ /g, '_')}.docx`;
+            saveAs(blob, fileName);
+            showNotification(`Report exported as ${fileName}`);
+        }
+        
+        // Export report to PDF (using html2pdf on preview)
+        function exportReportPdf() {
+            const previewDiv = document.getElementById('preview-content').cloneNode(true);
+            const headerDiv = document.createElement('div');
+            headerDiv.innerHTML = `
+                <h2 style="color:#63312b; text-align:center;">Daily Sales Report</h2>
+                <p style="text-align:center;"><strong>Date:</strong> ${previewDateEl.innerText.replace('Date: ','')} | <strong>${previewPreparedEl.innerText}</strong></p>
+                <hr>
+            `;
+            const container = document.createElement('div');
+            container.appendChild(headerDiv);
+            container.appendChild(previewDiv);
+            container.style.padding = '20px';
+            container.style.background = 'white';
+            
+            html2pdf().set({
+                margin: [0.5,0.5,0.5,0.5],
+                filename: `CakePops_Report_${new Date().toISOString().split('T')[0]}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+            }).from(container).save().then(() => showNotification('Report PDF exported'));
+        }
+        
+        // Reset form
+        function resetForm() {
+            dateInput.value = new Date().toISOString().split('T')[0];
+            cakePopsQtyInput.value = "0";
+            churrosQtyInput.value = "0";
+            observationsInput.value = "";
+            recommendationsInput.value = "";
+            calculateReport();
+            showNotification("Form reset");
+        }
+        
+        function printReport() {
+            window.print();
+        }
+
+        // Generate receipt content
+        function generateReceipt() {
+            const reportDate = new Date(dateInput.value);
+            const formattedDate = reportDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+            const cakePopsQty = parseInt(cakePopsQtyInput.value) || 0;
+            const cakePopsPrice = 10.00;
+            const churrosQty = parseInt(churrosQtyInput.value) || 0;
+            const churrosPrice = 15.00;
+
+            const cakePopsRevenue = cakePopsQty * cakePopsPrice;
+            const churrosRevenue = churrosQty * churrosPrice;
+            const totalRevenue = cakePopsRevenue + churrosRevenue;
+
+            document.getElementById('rcpt-date').textContent = `Date: ${formattedDate}`;
+            document.getElementById('rcpt-prepared').textContent = `Prepared by: FARAH MAE AMPER`;
+
+            const txId = 'POPS' + Date.now().toString().slice(-8);
+            document.getElementById('rcpt-transaction').textContent = `Trans ID: ${txId}`;
+
+            const itemsEl = document.getElementById('rcpt-items');
+            itemsEl.innerHTML = '';
+
+            function addLine(name, qty, unit, amt) {
+                const line = document.createElement('div');
+                line.style.display = 'flex';
+                line.style.justifyContent = 'space-between';
+                line.style.marginTop = '4px';
+                const left = document.createElement('div');
+                left.textContent = `${name} x${qty} @₱${unit.toFixed(2)}`;
+                const right = document.createElement('div');
+                right.textContent = formatCurrency(amt);
+                line.appendChild(left);
+                line.appendChild(right);
+                itemsEl.appendChild(line);
+            }
+
+            if (cakePopsQty > 0) addLine('Cake Pops', cakePopsQty, cakePopsPrice, cakePopsRevenue);
+            if (churrosQty > 0) addLine('Churros', churrosQty, churrosPrice, churrosRevenue);
+
+            document.getElementById('rcpt-total').textContent = formatCurrency(totalRevenue);
+
+            const qrEl = document.getElementById('rcpt-qr');
+            qrEl.innerHTML = '';
+            const qrData = JSON.stringify({id: txId, date: formattedDate, total: totalRevenue});
+            try { new QRCode(qrEl, { text: qrData, width: 96, height: 96 }); } catch(e) { }
+
+            try { JsBarcode('#rcpt-barcode', txId, { format: 'CODE128', width: 1.2, height: 40, displayValue: true, fontSize: 12 }); } catch(e) { }
+
+            const widthSelect = document.getElementById('receipt-width-select');
+            const receiptEl = document.getElementById('receipt');
+            receiptEl.classList.remove('receipt-58','receipt-80');
+            const sel = widthSelect ? widthSelect.value : '58';
+            receiptEl.classList.add(sel === '80' ? 'receipt-80' : 'receipt-58');
+
+            document.getElementById('receipt-container').style.display = 'flex';
+        }
+
+        // Print receipt
+        function printReceipt() {
+            generateReceipt();
+            window.print();
+            setTimeout(() => {
+                document.getElementById('receipt-container').style.display = 'none';
+            }, 500);
+        }
+
+        // Export receipt PDF
+        function exportReceiptPdf() {
+            generateReceipt();
+            const element = document.getElementById('receipt');
+            const widthSelect = document.getElementById('receipt-width-select');
+            const sel = widthSelect ? widthSelect.value : '58';
+            const pdfWidth = sel === '80' ? 80 : 58;
+            html2pdf().set({
+                margin: [2,2,2,2],
+                filename: `Receipt_${new Date().toISOString().split('T')[0]}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'mm', format: [pdfWidth, 200], orientation: 'portrait' }
+            }).from(element).save().then(() => {
+                document.getElementById('receipt-container').style.display = 'none';
+                showNotification('Receipt PDF exported');
+            });
+        }
+        
+        // Event Listeners
+        calculateBtn.addEventListener('click', calculateReport);
+        resetBtn.addEventListener('click', resetForm);
+        exportBtn.addEventListener('click', exportToDocx);
+        exportPdfReportBtn.addEventListener('click', exportReportPdf);
+        printBtn.addEventListener('click', printReport);
+        document.getElementById('print-receipt-btn').addEventListener('click', printReceipt);
+        document.getElementById('export-pdf-btn').addEventListener('click', exportReceiptPdf);
+        
+        const prBtn = document.getElementById('print-receipt-btn-preview');
+        const exBtn = document.getElementById('export-pdf-btn-preview');
+        const widthSelect = document.getElementById('receipt-width-select');
+        if (prBtn) prBtn.addEventListener('click', printReceipt);
+        if (exBtn) exBtn.addEventListener('click', exportReceiptPdf);
+        if (widthSelect) widthSelect.addEventListener('change', generateReceipt);
+        
+        // Calculate on input change
+        const inputElements = [cakePopsQtyInput, churrosQtyInput, dateInput, observationsInput, recommendationsInput];
+        inputElements.forEach(element => {
+            element.addEventListener('input', calculateReport);
+        });
+        
+        // Initialize on load
+        window.addEventListener('load', () => {
+            dateInput.value = new Date().toISOString().split('T')[0];
+            calculateReport();
+        });
+    </script>
+</body>
+</html>
